@@ -58,6 +58,7 @@ html body {
   --gw-masthead: 110px;
   position: relative;
   isolation: isolate;
+  z-index: 1; /* Keep search results above the animated ticker. */
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
