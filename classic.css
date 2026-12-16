@@ -1,0 +1,483 @@
+/* Guruwatch Classic · October 2026 reference
+   https://web.archive.org/web/20261027122608/https://www.guruwatch.nl/Adviezen/ */
+/* Switch pages without the redesign's crossfade. */
+@view-transition { navigation: none; }
+
+html:root {
+  /* The site loads its own navigation rule later. Keep the page out of the fade. */
+  view-transition-name: none;
+  color-scheme: light only;
+  --gw-width: min(990px, calc(100% - 20px));
+  --gw-ink: #363636;
+  --gw-link: #005b7f;
+  --gw-red: #ba0604;
+  --gw-edge: #bab9b9;
+  --gw-rule: 1px dotted #cdcdcd;
+  --gw-blue-bar: linear-gradient(#084670, #0d598e);
+  --gw-red-tab: linear-gradient(#ba0604, #dc2927);
+  /* The site's own controls, forms and charts also use these colours. */
+  --gradientmain: var(--gw-blue-bar);
+  --color-bg-default: #fff;
+  --color-bg-contrast: #fff;
+  --color-bg-light: #f6f5f5;
+  --color-bg-mid: #ebebeb;
+  --color-theme: var(--gw-link);
+  --color-default: var(--gw-ink);
+  --color-text-contrast: #fff;
+  --color-text-light: #686868;
+  --color-text-midcontrast: #959595;
+  --color-border-light: #cdcdcd;
+  --color-table-head: var(--gw-ink);
+  --color-bar-neutral: #999;
+  --color-bar-up: #008000;
+  --color-bar-down: #ba0604;
+}
+
+html body {
+  margin: 0;
+  color: var(--gw-ink);
+  background: white;
+  font: 12px/1.35 Tahoma, Arial, sans-serif;
+}
+
+.header__inner, .main__content, .footer {
+  width: var(--gw-width);
+  max-width: none;
+  margin-inline: auto;
+}
+
+.header, .header .header__content {
+  background: white;
+  box-shadow: none;
+  animation: none;
+}
+.header .header__content { position: static; }
+
+/* The logo and Home label share the site's original home link. */
+.header__inner {
+  --gw-masthead: 110px;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0;
+  padding: var(--gw-masthead) 7px 0 5px;
+}
+.header__inner::before {
+  content: "";
+  position: absolute;
+  inset: var(--gw-masthead) 0 0;
+  z-index: -1;
+  border-radius: 4px;
+  background: var(--gw-blue-bar);
+  box-shadow: 0 2px 3px #0004;
+}
+.header .logomain {
+  position: static;
+  display: block;
+  width: auto;
+  opacity: 1;
+}
+.logomain img:first-child { display: none; }
+.logomain img:last-child {
+  content: var(--gw-logo);
+  position: absolute;
+  top: 10px;
+  left: 0;
+  width: 100px;
+  height: 90px;
+}
+.logomain::after { content: "Home"; }
+.logomain:focus-visible img { outline: 2px solid var(--gw-link); }
+
+/* All four navigation links and search remain visible at every width. */
+.header [data-menu] { display: none; }
+.header .menu {
+  position: static;
+  display: block;
+  width: auto;
+  height: auto;
+}
+.header .menu__inner {
+  flex-flow: row wrap;
+  align-items: center;
+  gap: 0 4px;
+  width: auto;
+  height: auto;
+  min-height: 33px;
+  padding: 3px 4px;
+  background: transparent;
+  animation: none;
+}
+.header .logomain, .menu__inner a {
+  padding: 3px 6px;
+  border-radius: 4px;
+  font: 15px/19px Georgia, "Times New Roman", serif;
+  color: white;
+  text-decoration: none;
+}
+.header .logomain:hover, .menu__inner a:hover { color: #fdff65; }
+/* The form action identifies the section even before the site sets aria-current. */
+.menu__inner a[aria-current="page"],
+body:has(.main__content > .home) .logomain,
+form:is([action^="/advies/" i], [action^="/adviezen/" i]) [data-pageid="adviezen"],
+form:is([action^="/aandeel/" i], [action^="/aandelen/" i]) [data-pageid="aandelen"],
+form:is([action^="/guru/" i], [action^="/gurus/" i]) [data-pageid="gurus"],
+form[action$="/Hoe-werkt-GuruWatch.aspx" i] [data-pageid="uitleg"] {
+  background: var(--gw-red-tab);
+  color: white;
+  box-shadow: 0 1px 2px #0008;
+}
+.header a:focus-visible { outline: 2px solid #ffdf66; outline-offset: 0; }
+
+.header .showhide {
+  display: block;
+  width: 204px;
+  max-width: 100%;
+}
+.header .showhide__wrapper {
+  width: 100%;
+  overflow: visible;
+  opacity: 1;
+  transition: none;
+}
+.header .search {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.header .search__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0;
+}
+.search__box {
+  width: 100%;
+  padding: 2px 3px;
+  border: 1px solid #242628;
+  border-radius: 0;
+  background: white;
+  color: var(--gw-ink);
+  font: 12px/15px Tahoma, Arial, sans-serif;
+}
+.search__box:not(:focus)::placeholder { color: transparent; }
+.search__btn {
+  order: 0;
+  background: var(--gw-red);
+  color: white;
+  padding: 2px 5px;
+  font: bold 12px/14px Arial, sans-serif;
+  text-decoration: none;
+}
+.search__btn img { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; }
+.search__btn::after { content: "Zoek" / ""; }
+.search_result {
+  right: 0;
+  min-width: min(255px, calc(100vw - 70px));
+  font-size: 12px;
+}
+/* Keep autocomplete above the page content. */
+.header { position: relative; z-index: 4; }
+
+/* Some listings reserve a whole table row for a banner. */
+.banner,
+.datatable tr:has(> td[colspan]:only-child > .banner:only-child) {
+  display: none !important;
+}
+.main { margin: 20px 0; }
+.main :where(a) { color: var(--gw-link); text-decoration: underline; }
+.main a:hover { color: var(--gw-red); }
+.main :focus-visible, .footer :focus-visible {
+  outline: 2px solid var(--gw-link);
+  outline-offset: 1px;
+}
+
+.block, .block-clear, .article, .stockheader {
+  padding: 0;
+  background: white;
+  border-radius: 0;
+  box-shadow: none;
+}
+.home, .content, .sidebar, .home__start, .home__end { min-width: 0; gap: 18px; }
+.sidebar-wrapper, .home__mid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+@media (min-width: 52em) {
+  .sidebar-wrapper, .home__mid { grid-template-columns: minmax(0, 644fr) minmax(0, 336fr); }
+}
+
+.main h1, .main .titlemedium, .article__body h2 {
+  margin: 0 0 10px;
+  border-bottom: 1px dotted #bebebe;
+  color: var(--gw-red);
+  font: normal 20px/1.2 Georgia, "Times New Roman", serif;
+}
+.main h1 { font-size: 25px; }
+.main .subtext { font-size: 12px; margin: 0 0 8px; }
+.main .ValueNeutral { color: var(--gw-ink); }
+.main :is(.titlemedium a, .more-end a, .news__author, .thumb__author) {
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  font: 12px Tahoma, Arial, sans-serif;
+  text-decoration: underline;
+}
+.more-end { text-align: right; margin-top: 5px; }
+.main .btn {
+  --btn-bg: var(--gw-red);
+  --btn-border: var(--gw-red);
+  --btn-hover: var(--gw-red);
+  --btn-hover-color: var(--gw-red);
+  --btn-pad: 4px 8px;
+  --btn-fontsize: 12px;
+  text-decoration: none;
+}
+.searchmain__input, .datefilter__input {
+  min-width: 0;
+  padding: 3px 5px;
+  border: 1px solid var(--gw-edge);
+  border-radius: 0;
+  font: inherit;
+}
+
+.main .tabs {
+  max-width: 100%;
+  gap: 0;
+  padding: 0;
+  border: 1px solid var(--gw-edge);
+  border-radius: 0;
+  background: #ebebeb;
+  box-shadow: none;
+}
+.main .tabs :is(a, button) {
+  padding: 4px 7px;
+  border: 0;
+  border-radius: 0;
+  color: var(--gw-ink);
+  font: 12px/15px Arial, sans-serif;
+  text-decoration: none;
+}
+.main .tabs :is(a, button):is(:hover, :focus-visible, [aria-current="page"], [aria-pressed="true"]) {
+  color: var(--gw-red);
+  background: white;
+  box-shadow: none;
+}
+
+/* Table captions and sidebar headings share the original blue strip. */
+.main__content > .block > .tabs-wrap:has(+ .tablewrapper)::before,
+.tabs-wrap:has([data-groupid="0"]) + .tablewrapper::before,
+.block > .subtext:has(+ .tablewrapper, + .tabs-wrap + .tablewrapper),
+:is(.sidebar, .home__end) .block > .titlemedium {
+  display: block;
+  margin: 0;
+  padding: 4px 5px;
+  border: 0;
+  border-radius: 4px 4px 0 0;
+  color: white;
+  background: var(--gw-blue-bar);
+  font: bold 12px/15px Arial, sans-serif;
+}
+
+/* Only the two country listings have filters directly followed by a table.
+   Profile tabs and chart controls stay in their own layout. */
+.main__content > .block:has(> .tabs-wrap + .tablewrapper) {
+  & > .titlemedium { margin-bottom: 20px; }
+  & > .tabs-wrap { display: block; margin: 0; }
+  & > .tabs-wrap::before { content: "Filter"; border-bottom: 2px solid var(--gw-red); }
+  /* Group zero is the live "Alle aandelen" link on Adviezen. */
+  & > .tabs-wrap:has([data-groupid="0"]) + .tablewrapper::before { content: "Adviezen"; }
+
+  & > .tabs-wrap .tabs {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    border-block: 0;
+    background: #e7e7e7;
+  }
+  & > .tabs-wrap a { padding: 4px; border-bottom: var(--gw-rule); }
+  & > .tabs-wrap .tabs + .tabs a { padding-left: 19px; background: white; }
+  & > .tabs-wrap a[aria-current="page"] { background: #e7e7e7; color: var(--gw-red); }
+
+  @media (min-width: 48em) {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    grid-template-areas: "title title" "filter count" "filter results" "filter paging";
+    grid-template-rows: auto max-content 1fr auto;
+    column-gap: 10px;
+    align-items: start;
+    & > .titlemedium { grid-area: title; }
+    & > .tabs-wrap { grid-area: filter; }
+    & > .subtext { grid-area: count; }
+    & > .tablewrapper { grid-area: results; }
+    & > .paging { grid-area: paging; }
+  }
+  @media (max-width: 47.99em) {
+    & > .tabs-wrap { margin-bottom: 8px; }
+    & > .tabs-wrap .tabs { flex-flow: row wrap; }
+    & > .tabs-wrap a { padding: 6px 8px; }
+  }
+}
+
+#maincontent .tablewrapper {
+  position: relative;
+  min-width: 0;
+  max-width: 100%;
+  max-height: none;
+  overflow-x: auto;
+}
+#maincontent .datatable {
+  width: 100%;
+  border-collapse: collapse;
+  font: 12px/16px Tahoma, Arial, sans-serif;
+}
+#maincontent .datatable :is(th, td) {
+  position: static;
+  min-width: 0;
+  max-width: none;
+  height: auto;
+  padding: 4px;
+  border: 0;
+  border-bottom: var(--gw-rule);
+  vertical-align: middle;
+  text-align: left;
+  white-space: nowrap;
+}
+#maincontent .datatable th {
+  border-bottom: 1px solid var(--gw-edge);
+  background: #ebebeb;
+  color: var(--gw-ink);
+  font: normal 11px/14px Tahoma, Arial, sans-serif;
+}
+#maincontent .datatable .text-right { text-align: right; }
+#maincontent .datatable td { background: white; }
+#maincontent .datatable tr:is(:hover, :focus-within) td { background: #f6f5f5; }
+#maincontent .datatable td a {
+  display: inline;
+  color: var(--gw-link);
+  font: inherit;
+  text-decoration: underline;
+}
+#maincontent .datatable td a:hover { color: var(--gw-red); }
+#maincontent .datatable th a { color: inherit; }
+.main [data-sort]::after { width: 8px; height: 12px; filter: none; }
+
+#maincontent .datatable .logowrap { display: inline; }
+#maincontent .datatable .logowrap > img:has(~ a) { display: none; }
+#maincontent .datatable .item {
+  padding: 0;
+  gap: 4px;
+  border: 0;
+  background: transparent;
+  vertical-align: middle;
+}
+#maincontent .datatable .item__icon { width: 16px; height: 15px; background: none; }
+#maincontent .datatable .item__icon:has([data-icon="advice"], [data-icon="target"]) { display: none; }
+#maincontent .datatable img[data-icon] { width: 16px; vertical-align: middle; }
+#maincontent .datatable img[data-icon="arrowup"] { content: var(--gw-up); }
+#maincontent .datatable img[data-icon="arrowdown"] { content: var(--gw-down); }
+#maincontent .datatable img[data-icon="hold"] { content: var(--gw-hold); }
+.datatable .item:has([data-icon="arrowup"]) { color: var(--color-bar-up); }
+.datatable .item:has([data-icon="arrowdown"]) { color: var(--color-bar-down); }
+.paging {
+  margin: 0;
+  padding: 4px 8px;
+  border: 1px solid var(--gw-edge);
+  background: #ebebeb;
+}
+.paging a { color: var(--gw-link); font: 12px/16px Tahoma, Arial, sans-serif; }
+
+/* News, profiles and sidebars use the same type and compact ruled sections. */
+.home > .block > .visuallyhidden.titlemedium {
+  position: static;
+  clip: auto;
+  width: auto;
+  height: auto;
+  overflow: visible;
+}
+.herolist { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); }
+.herolist li { min-height: 0; aspect-ratio: auto; }
+.hero {
+  grid-template: auto / 76px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  border-bottom: var(--gw-rule);
+  border-radius: 0;
+  padding-bottom: 5px;
+}
+.hero .hero__img, .hero .hero__content { grid-area: auto; padding: 0; }
+.hero .hero__img img { width: 76px; height: 52px; object-fit: cover; }
+.hero .hero__content::before, .hero .nexticon { display: none; }
+.hero .hero__byline { margin: 0; }
+.hero .hero__date { color: var(--color-text-light); font-size: 11px; }
+.herolist .hero .hero__link { display: inline; color: var(--gw-link); font: bold 13px/16px Tahoma, Arial, sans-serif; }
+
+.article__body { font: 13px/1.5 Tahoma, Arial, sans-serif; }
+.article__body h2 { margin: 1em 0 .5em; }
+.stockheader { padding-bottom: 8px; border-bottom: var(--gw-rule); }
+.charthead { flex-wrap: wrap; gap: 5px 12px; }
+.main :is(.card, .news, .thumb, .microwrap, .adviceline, .guru__item, .introdetail__item) {
+  border-radius: 0;
+  box-shadow: none;
+}
+.card, .news { padding: 8px; gap: 8px; }
+.card__title, .thumb__title, .guru__title { font: normal 16px/1.25 Georgia, serif; }
+.main .block:has(.banks), .main .banks {
+  --color-text-light: #686868;
+  background: white;
+  color: var(--gw-ink);
+  box-shadow: none;
+}
+.banks-icon { display: none; }
+.main .dropdown { padding: 3px; color: var(--gw-ink); background: white; border: 1px solid var(--gw-edge); }
+.banks, .sitemap { gap: 0; }
+.banks li, .mostread li {
+  padding: 5px 4px;
+  border: 0;
+  border-bottom: var(--gw-rule);
+  border-radius: 0;
+}
+.banks li::before, .mostread li::before { font-size: 14px; }
+.banks__content { min-width: 0; }
+:is(.sidebar, .home__end) .block > .titlemedium + .subtext { margin: 0; padding: 4px 5px; background: #ebebeb; }
+
+.footer { margin-block: 20px 10px; }
+.footer__content {
+  padding: 10px 12px;
+  background: #f6f5f5;
+  border: 1px solid var(--gw-edge);
+  border-radius: 4px 4px 0 0;
+}
+.footer__wrapper { display: block; }
+.footer__start > img { display: none; }
+.footer__start p { margin: 0 0 10px; }
+.footer__sitemap { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(145px, 100%), 1fr)); gap: 10px; }
+.footer .titletheme {
+  margin: 0 0 4px;
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  color: var(--gw-red);
+  font: 16px Georgia, serif;
+}
+.footer .sitemap a { font-size: 11px; }
+.footer .copyright { min-height: 0; border-radius: 0 0 4px 4px; background: var(--gw-blue-bar); }
+.copyright__inner { gap: 4px 12px; padding: 5px 8px; font-size: 11px; }
+.copyright__content a { display: inline; margin: 0; font-size: inherit; text-decoration: underline; }
+
+@media (max-width: 38em) {
+  .header__inner { --gw-masthead: 82px; grid-template-columns: auto minmax(0, 1fr); }
+  .logomain img:last-child { width: 72px; height: auto; }
+  .header .menu__inner { column-gap: 0; }
+  .header .logomain, .menu__inner a { padding: 4px; font-size: 14px; }
+  .header .showhide { grid-column: 1 / -1; width: 100%; padding: 1px 0 6px; }
+  .header .search__box { font-size: 16px; line-height: 20px; }
+  .header .search__btn { padding: 4px 8px; }
+}
+
+/* Original Guruwatch logo and advice symbols from the archived site.
+   Embedded here so applying the theme makes no requests to the archive. */
+:root {
+  --gw-logo: url("data:image/gif;base64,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");
+  --gw-up: url("data:image/gif;base64,R0lGODlhEAAPANUAAKzNk6nLkDWIG16gQjKGCpfBglufO4+7c12eOWekRWqiNqDHiYG0ZoS1ZR16A6TIjFCWIKfLjyiBCtjo1eDt3pXAf2ihOCZ/A4S1aZ3Eh2WkR3OqTmegM4CyWW6kPGKeMDqKD6DFiWGcL9Plz6/OlVqaKFaXJ2GiRUWOF0KOFDWGCKjKj4i3am2iN0iQGn+yYGSeMDOIGG+lPZbBgY25bjKGFdvq2HuuVP///wAAAAAAAAAAAAAAAAAAAAAAAAAAACH5BAEAADgALAAAAAAQAA8AAAZMQJxwSCwaj8hkcnRRDic1g8ppi2kKCVSSIjjNGIuNCekYVDCvQ6ADO0oIiEwjcrPIkqAQKyByph40ABxOLisAJC1OECUfCh5OkJFCQQA7");
+  --gw-down: url("data:image/gif;base64,R0lGODlhEAAPANUAAO9xcskhJ8kgJ+UsLPa8vJAaHM0gJs8gJ3sUFm4OD8AhJq0fI//19fnR0sAhJ8IgJutVVbggJpMaHehFReg+Pug3N7QgJeYoJ+g6OexnZ/nFxYgXGqIeInMQEqkeIutjY5EaHe1sbcAgJn8UFrsgJu1tbbggJf7v74EVF4oYG+5ra/zq6u9zdOtfX44ZHOYzMvjKyv719ZgcH+5tbtAgJ+tXV+YzM+MiJutZWL8gJuxiYt0fJv///wAAAAAAAAAAACH5BAEAADwALAAAAAAQAA8AAAZQQJ5wSCwaj8gkkrMwKQJKnkwFYDmioAwFQIpudJiZJYlA5Vqv0E0kOCYCkMpgUrpEjo2CAWf77DwxSDAuNDUHEgxKGikPIydRPAQdK5CVlkEAOw==");
+  --gw-hold: url("data:image/gif;base64,R0lGODlhEAAPAMQUAFdXV4qKio6OjmFhYWNjY4iIiIODg2hoaHNzc5OTk1RUVFtbW4+Pj2tra3t7e4CAgHh4eHBwcF1dXZ6env///wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACH5BAEAABQALAAAAAAQAA8AAAU0ICWOZGmeaKqubKkAEtEgjhGcwKTvE3Mug0ME8igIEi3VKzar3Uw5ns5nAgqJRmRyyzWFAAA7");
+}

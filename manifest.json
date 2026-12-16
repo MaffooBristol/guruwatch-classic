@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Guruwatch Classic",
+  "version": "1.1.2",
+  "description": "The classic Guruwatch layout and colours, across the entire site. CSS only.",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.guruwatch.nl/*",
+        "https://guruwatch.nl/*"
+      ],
+      "css": ["classic.css"],
+      "run_at": "document_start"
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "guruwatch-classic@local"
+    }
+  }
+}

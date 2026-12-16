@@ -1,0 +1,13 @@
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Extension packages and signing keys
+web-ext-artifacts/
+*.zip
+*.xpi
+*.crx
+*.pem
+*.key
